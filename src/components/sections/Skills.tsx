@@ -9,7 +9,7 @@ import { certifications, skills } from "@/data/portfolio";
 export default function Skills() {
   return (
     <Section id="skills" title="Skills & Certifications">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div>
           <SubHeading>What I work with</SubHeading>
           <div className="doodle-tilt grid gap-5 sm:grid-cols-2">
@@ -31,9 +31,9 @@ export default function Skills() {
 
         <div>
           <SubHeading>Certified in</SubHeading>
-          <ul className="doodle-tilt grid gap-5">
+          <ul className="doodle-tilt grid gap-4">
             {certifications.map((c) => (
-              <li key={c.name} className="doodle-box flex items-center gap-5">
+              <li key={c.name} className="doodle-box flex items-center gap-5 lg:py-4">
                 {c.image && (
                   <Image
                     src={c.image}
@@ -43,7 +43,7 @@ export default function Skills() {
                   />
                 )}
                 <div>
-                  <h3 className="text-[1.75rem]">{c.name}</h3>
+                  <h3 className="text-[1.6rem] leading-tight">{c.name}</h3>
                   <p className="text-ink-soft">{c.issuer}</p>
                   {c.date && <p className="text-ink-soft">{c.date}</p>}
                   {c.credentialUrl && (

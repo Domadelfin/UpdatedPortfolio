@@ -3,6 +3,7 @@
 import type { StaticImageData } from "next/image";
 import awsAiPractitioner from "@/app/Images/AWS AI practitioner.png";
 import ccnaItn from "@/app/Images/CCNA Introduction to Networks.png";
+import awsCloudPractitioner from "@/app/Images/AWS CCP.png";
 import gradPhoto from "@/app/Images/Grad Photo.jpg";
 import aimGcfShot from "@/app/Images/AIMGCF.png";
 import duyogShot from "@/app/Images/Duyog2025.png";
@@ -432,7 +433,16 @@ export const skills: SkillGroup[] = [
   },
 ];
 
+// Newest first. Credly links use the public /badges/<id> form; the
+// /earner/earned/badge/... links only work while signed in to Credly.
 export const certifications: Certification[] = [
+  {
+    name: "AWS Certified Cloud Practitioner",
+    issuer: "Amazon Web Services",
+    image: awsCloudPractitioner,
+    credentialUrl: "https://www.credly.com/badges/6b698048-f7d8-4118-b991-46443e2fdc33",
+    date: "11/30/2026 - 11/30/2029",
+  },
   {
     name: "AWS Certified AI Practitioner",
     issuer: "Amazon Web Services",
