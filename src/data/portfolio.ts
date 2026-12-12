@@ -24,6 +24,19 @@ import jtDbSecurityGroup from "@/app/Images/Job Tracker/06-db-security-group.png
 import jtCrashLog from "@/app/Images/Job Tracker/08-backend-log-failure-eacces.png";
 import jtFixedLog from "@/app/Images/Job Tracker/09-backend-log-success.png";
 import jtVpcMap from "@/app/Images/Job Tracker/10-vpc-resource-map.png";
+// Lambdalith. The AWS account ID and my email are already covered in these screenshots.
+import lamArchitecture from "@/app/Images/Lambdalith/00-architecture.png";
+import lamRepo from "@/app/Images/Lambdalith/01-github-repo.png";
+import lamCiRun from "@/app/Images/Lambdalith/02-ci-run.png";
+import lamWorkflowHistory from "@/app/Images/Lambdalith/03-workflow-history.png";
+import lamCloudFormation from "@/app/Images/Lambdalith/04-cloudformation.png";
+import lamLambda from "@/app/Images/Lambdalith/05-lambda-function.png";
+import lamLambdaConfig from "@/app/Images/Lambdalith/06-lambda-config.png";
+import lamRoutes from "@/app/Images/Lambdalith/07-api-gateway-routes.png";
+import lamBudget from "@/app/Images/Lambdalith/08-budget.png";
+import lamNeon from "@/app/Images/Lambdalith/09-neon.png";
+import lamCoaHubHome from "@/app/Images/Lambdalith/10-coahub-home.png";
+import lamCoaHubAdmin from "@/app/Images/Lambdalith/11-coahub-admin.png";
 
 export type Education = {
   school: string;
@@ -179,6 +192,55 @@ export const experience: Experience[] = [
 
 // Newest first.
 export const projects: Project[] = [
+  {
+    title: "Lambdalith: Serverless Web Apps for ~$1/month",
+    date: "December 2026",
+    role: "Solo · Architecture, infrastructure & deployment",
+    image: lamArchitecture,
+    summary:
+      "A full-stack template that runs a whole NestJS backend as one AWS Lambda function, with a Next.js frontend on Vercel and Postgres on Neon, all defined in AWS CDK. I proved it on a real student-org app, COA Hub, which I adapted and deployed to AWS Sydney for about $1 a month.",
+    tech: ["AWS Lambda", "AWS CDK", "API Gateway", "NestJS", "Next.js", "PostgreSQL", "Docker", "GitHub Actions", "Vercel", "TypeScript"],
+    repoUrl: "https://github.com/Domadelfin/Lambdalith",
+    note: "COA Hub: I did the deployment only, not the app's features. The org consented to it being shown here.",
+    caseStudy: {
+      problem:
+        "Student organizations need real web apps but have no budget, little traffic and a new tech lead every year. I was assigned to deploy COA Hub, a student-org app, on the school's servers; when that couldn't be finished, I built a serverless setup that costs close to nothing when idle, is secure by default and can be handed over, then deployed COA Hub on it.",
+      contributions: [
+        "Designed the architecture: API Gateway sends every route to one NestJS Lambda (container image), with Next.js on Vercel and serverless Postgres on Neon",
+        "Defined all AWS resources in AWS CDK (TypeScript): the API stack, a reusable COA Hub stack with S3 buckets, and a one-time account stack",
+        "Used the AWS Lambda Web Adapter so Nest runs as a normal HTTP server: no Lambda-specific code, and the same Docker image runs locally",
+        "Built CI/CD in GitHub Actions: lint, tests, a migration check against a throwaway Postgres, CDK synth and Trivy scans; deploys use OIDC, so no AWS keys are stored",
+        "Adapted COA Hub (built by another team) to run on Lambda: found why its production container could never start, moved migrations out of app startup, and switched file storage to S3 with IAM roles",
+        "Removed a seed script that created admins with a known password in any database, and cleared 5 critical vulnerabilities by upgrading NestJS, Express and Drizzle",
+        "Fixed broken images after launch by tracing them to a Next.js image pattern that only matched one URL segment",
+      ],
+      decisions: [
+        "One Lambda for the whole API instead of one per route: simpler to build and test, fewer cold starts, and heavy modules can still be split out later",
+        "No VPC, so no NAT Gateway (~$32/month); the Lambda reaches Neon over TLS",
+        "Neon instead of RDS (~$15+/month), with one connection per Lambda instance and Neon's pooler absorbing bursts",
+        "SSM Parameter Store instead of Secrets Manager for secrets: free instead of $0.40 per secret per month",
+        "Made the deploy region a setting, with the database and secrets kept in the same region",
+      ],
+      results: [
+        "About $1/month to run, under a $5 budget alert",
+        "0 high or critical vulnerabilities in the container image (Trivy)",
+        "COA Hub live on AWS Sydney and Vercel",
+      ],
+      gallery: [
+        { image: lamRepo, caption: "The repository, with CI passing" },
+        { image: lamCiRun, caption: "A CI run: API, web, infrastructure and security jobs" },
+        { image: lamWorkflowHistory, caption: "CI failed on base-image CVEs; I patched the image and it went green" },
+        { image: lamCloudFormation, caption: "The COA Hub stack and everything CDK created for it" },
+        { image: lamRoutes, caption: "One $default route: every request goes to the same Lambda" },
+        { image: lamLambda, caption: "The API runs on Lambda as a container image" },
+        { image: lamLambdaConfig, caption: "1024 MB memory and a 29-second timeout, matching API Gateway's limit" },
+        { image: lamNeon, caption: "Serverless Postgres on Neon's free plan, in the same region as the Lambda" },
+        { image: lamBudget, caption: "A $5/month budget alert; actual spend so far: $0.00" },
+        { image: lamCoaHubHome, caption: "COA Hub running on the Lambdalith" },
+        { image: lamCoaHubAdmin, caption: "COA Hub's admin dashboard" },
+      ],
+    },
+  },
   {
     title: "Smiley: Real-Time Smile Detection",
     date: "November 2026",
